@@ -1,0 +1,378 @@
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git init
+Initialized empty Git repository in C:/Users/Administrador/Desktop/git clase 4/.git/
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 1: versión inicial de notas"
+[master (root-commit) 0f75b5c] Commit 1: versión inicial de notas
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 2: agregada la versión 2"
+[master 5919a2d] Commit 2: agregada la versión 2
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 3: agregado archivo tareas.txt"
+[master 21390eb] Commit 3: agregado archivo tareas.txt
+ 1 file changed, 2 insertions(+)
+ create mode 100644 tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 4: actualizado tareas.txt con stash"
+[master c96a4c0] Commit 4: actualizado tareas.txt con stash
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add notas.txt}
+fatal: pathspec 'notas.txt}' did not match any files
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m  "Commit 5: agregado versión 3 a notas"
+[master 680ffe9] Commit 5: agregado versión 3 a notas
+ 1 file changed, 1 insertion(+)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+680ffe9 (HEAD -> master) Commit 5: agregado versión 3 a notas
+c96a4c0 Commit 4: actualizado tareas.txt con stash
+21390eb Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reflog
+680ffe9 (HEAD -> master) HEAD@{0}: commit: Commit 5: agregado versión 3 a notas
+c96a4c0 HEAD@{1}: commit: Commit 4: actualizado tareas.txt con stash
+21390eb HEAD@{2}: commit: Commit 3: agregado archivo tareas.txt
+5919a2d HEAD@{3}: commit: Commit 2: agregada la versión 2
+0f75b5c HEAD@{4}: commit (initial): Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ ^C
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset --soft 21390eb
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   notas.txt
+        modified:   tareas.txt
+
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reflog
+21390eb (HEAD -> master) HEAD@{0}: reset: moving to 21390eb
+680ffe9 HEAD@{1}: commit: Commit 5: agregado versión 3 a notas
+c96a4c0 HEAD@{2}: commit: Commit 4: actualizado tareas.txt con stash
+21390eb (HEAD -> master) HEAD@{3}: commit: Commit 3: agregado archivo tareas.txt
+5919a2d HEAD@{4}: commit: Commit 2: agregada la versión 2
+0f75b5c HEAD@{5}: commit (initial): Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline}
+fatal: unrecognized argument: --oneline}
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+21390eb (HEAD -> master) Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git diff --staged
+diff --git a/notas.txt b/notas.txt
+index a5b80d0..0272acf 100644
+--- a/notas.txt
++++ b/notas.txt
+@@ -1,2 +1,3 @@
+ Versión 1 del archivo de notas
+ Versión 2 del archivo de notas
++Versión 3 del archivo de notas
+diff --git a/tareas.txt b/tareas.txt
+index f59c7e3..ba84081 100644
+--- a/tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+21390eb (HEAD -> master) Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 4: actualizado tareas.txt con stash"
+[master eb6afd9] Commit 4: actualizado tareas.txt con stash
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 5: agregado versión 3 a notas"
+[master 17c32f7] Commit 5: agregado versión 3 a notas
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+17c32f7 (HEAD -> master) Commit 5: agregado versión 3 a notas
+eb6afd9 Commit 4: actualizado tareas.txt con stash
+21390eb Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset --mixed 21390eb
+Unstaged changes after reset:
+M       notas.txt
+M       tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+21390eb (HEAD -> master) Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   notas.txt
+        modified:   tareas.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git diff
+diff --git a/notas.txt b/notas.txt
+index a5b80d0..ff952bd 100644
+--- a/notas.txt
++++ b/notas.txt
+@@ -1,2 +1,3 @@
+ Versión 1 del archivo de notas
+ Versión 2 del archivo de notas
++Versión 3 del archivo de notas porque el otro se borro
+diff --git a/tareas.txt b/tareas.txt
+index f59c7e3..791903e 100644
+--- a/tareas.txt
++++ b/tareas.txt
+@@ -1,2 +1,2 @@
+ Pendientes:
+-- Aprender git reset
+\ No newline at end of file
++- Aprender git reset otra vez porque se borro
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 4: actualizado tareas.txt con stash"
+[master 23b5f5b] Commit 4: actualizado tareas.txt con stash
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git add notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git commit -m "Commit 5: agregado versión 3 a notas"
+[master 6bacfec] Commit 5: agregado versión 3 a notas
+ 1 file changed, 1 insertion(+)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+6bacfec (HEAD -> master) Commit 5: agregado versión 3 a notas
+23b5f5b Commit 4: actualizado tareas.txt con stash
+21390eb Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset --hard 5919a2d
+HEAD is now at 5919a2d Commit 2: agregada la versión 2
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+5919a2d (HEAD -> master) Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reflog
+5919a2d (HEAD -> master) HEAD@{0}: reset: moving to 5919a2d
+6bacfec HEAD@{1}: commit: Commit 5: agregado versión 3 a notas
+23b5f5b HEAD@{2}: commit: Commit 4: actualizado tareas.txt con stash
+21390eb HEAD@{3}: reset: moving to 21390eb
+17c32f7 HEAD@{4}: commit: Commit 5: agregado versión 3 a notas
+eb6afd9 HEAD@{5}: commit: Commit 4: actualizado tareas.txt con stash
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset --hard 6bacfec
+HEAD is now at 6bacfec Commit 5: agregado versión 3 a notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+6bacfec (HEAD -> master) Commit 5: agregado versión 3 a notas
+23b5f5b Commit 4: actualizado tareas.txt con stash
+21390eb Commit 3: agregado archivo tareas.txt
+5919a2d Commit 2: agregada la versión 2
+0f75b5c Commit 1: versión inicial de notas
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reflog
+6bacfec (HEAD -> master) HEAD@{0}: reset: moving to 6bacfec
+5919a2d HEAD@{1}: reset: moving to 5919a2d
+6bacfec (HEAD -> master) HEAD@{2}: commit: Commit 5: agregado versión 3 a notas
+23b5f5b HEAD@{3}: commit: Commit 4: actualizado tareas.txt con stash
+21390eb HEAD@{4}: reset: moving to 21390eb
+17c32f7 HEAD@{5}: commit: Commit 5: agregado versión 3 a notas
+6bacfec (HEAD -> master) HEAD@{0}: reset: moving to 6bacfec
+5919a2d HEAD@{1}: reset: moving to 5919a2d
+6bacfec (HEAD -> master) HEAD@{2}: commit: Commit 5: agregado versión 3 a notas
+23b5f5b HEAD@{3}: commit: Commit 4: actualizado tareas.txt con stash
+21390eb HEAD@{4}: reset: moving to 21390eb
+17c32f7 HEAD@{5}: commit: Commit 5: agregado versión 3 a notas
+eb6afd9 HEAD@{6}: commit: Commit 4: actualizado tareas.txt con stash
+21390eb HEAD@{7}: reset: moving to 21390eb
+680ffe9 HEAD@{8}: commit: Commit 5: agregado versión 3 a notas
+c96a4c0 HEAD@{9}: commit: Commit 4: actualizado tareas.txt con stash
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git checkout -b experimentos
+Switched to a new branch 'experimentos'
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git add .
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git commit -m "gimnasio"
+[experimentos 1af1819] gimnasio
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git add .
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git commit -m "cafe"
+[experimentos baaa3d2] cafe
+ 1 file changed, 1 insertion(+)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git add .
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git commit -m "cole"
+[experimentos 04034b4] cole
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git add .
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git commit -m "facu"
+[experimentos 4eecbca] facu
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git log --oneline
+4eecbca (HEAD -> experimentos) facu
+04034b4 cole
+baaa3d2 cafe
+1af1819 gimnasio
+6bacfec (master) Commit 5: agregado versión 3 a notas
+23b5f5b Commit 4: actualizado tareas.txt con stash
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (experimentos)
+$ git checkout master
+Switched to branch 'master'
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset 4eecbca
+Unstaged changes after reset:
+M       notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+4eecbca (HEAD -> master, experimentos) facu
+04034b4 cole
+baaa3d2 cafe
+1af1819 gimnasio
+6bacfec Commit 5: agregado versión 3 a notas
+23b5f5b Commit 4: actualizado tareas.txt con stash
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset 04034b4
+Unstaged changes after reset:
+M       notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+04034b4 (HEAD -> master) cole
+baaa3d2 cafe
+1af1819 gimnasio
+6bacfec Commit 5: agregado versión 3 a notas
+23b5f5b Commit 4: actualizado tareas.txt con stash
+21390eb Commit 3: agregado archivo tareas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ 2555555556666
+bash: 2555555556666: command not found
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset 1af1819
+Unstaged changes after reset:
+M       notas.txt
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reflog
+1af1819 (HEAD -> master) HEAD@{0}: reset: moving to 1af1819
+04034b4 HEAD@{1}: reset: moving to 04034b4
+4eecbca (experimentos) HEAD@{2}: reset: moving to 4eecbca
+6bacfec HEAD@{3}: checkout: moving from experimentos to master
+4eecbca (experimentos) HEAD@{4}: commit: facu
+04034b4 HEAD@{5}: commit: cole
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset --hard 4eecbca}
+fatal: ambiguous argument '4eecbca}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git reset --hard 4eecbca
+HEAD is now at 4eecbca facu
+
+Administrador@DESKTOP-T7G9614 MINGW64 ~/Desktop/git clase 4 (master)
+$ git log --oneline
+4eecbca (HEAD -> master, experimentos) facu
+04034b4 cole
+baaa3d2 cafe
+1af1819 gimnasio
+6bacfec Commit 5: agregado versión 3 a notas
+23b5f5b Commit 4: actualizado tareas.txt con stash
+:

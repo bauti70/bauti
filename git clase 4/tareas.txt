@@ -1,0 +1,3 @@
+Pendientes:
+- Aprender git reset otra vez porque se borro
+- Practicar git stash otra vez 
